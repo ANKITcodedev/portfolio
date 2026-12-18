@@ -14,10 +14,7 @@ function App() {
       <Header />
 
       <main className="pt-27 overflow-x-hidden">
-        <section
-          id="home"
-          className="scroll-mt-24"
-        >
+        <section id="home" className="scroll-mt-24">
           <div className="flex flex-col md:flex-row w-full">
             <div className="order-1 md:order-2 w-full md:w-1/2">
               <Photo />

@@ -70,7 +70,7 @@ const ContactMe = () => {
             className="text-4xl md:text-5xl font-bold"
             style={{ fontFamily: "Outfit, sans-serif" }}
           >
-            Let's Work{" "}
+            Let's Work
             <span className="bg-gradient-to-r from-[#2563eb] to-purple-500 bg-clip-text text-transparent">
               Together
             </span>
