@@ -1,4 +1,5 @@
 import { useState } from "react";
+import emailjs from "@emailjs/browser";
 import {
   FaEnvelope,
   FaPhone,
@@ -30,17 +31,19 @@ const ContactMe = () => {
     setStatus("Sending...");
 
     try {
-      const response = await fetch("http://localhost:5000/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const result = await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        {
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
         },
-        body: JSON.stringify(formData),
-      });
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+      );
 
-      const data = await response.json();
-
-      if (data.success) {
+      if (result.status === 200) {
         setStatus("Message sent successfully! ✅");
 
         setFormData({
@@ -49,12 +52,10 @@ const ContactMe = () => {
           subject: "",
           message: "",
         });
-      } else {
-        setStatus(data.message || "Failed to send message.");
       }
     } catch (error) {
-      console.error("Error:", error);
-      setStatus("Unable to connect to server.");
+      console.error("EmailJS Error:", error);
+      setStatus("Failed to send message. Please try again.");
     }
   };
 
@@ -77,9 +78,8 @@ const ContactMe = () => {
           </h2>
 
           <p className="text-gray-500 max-w-2xl mx-auto text-base">
-            Have a project in mind or want to discuss an opportunity? Feel
-            free to reach out. I'm always open to discussing new projects and
-            ideas.
+            Have a project in mind or want to discuss an opportunity? Feel free
+            to reach out. I'm always open to discussing new projects and ideas.
           </p>
         </div>
 
@@ -264,4 +264,3 @@ const ContactMe = () => {
 };
 
 export default ContactMe;
-
